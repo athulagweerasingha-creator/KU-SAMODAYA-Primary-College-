@@ -1,0 +1,111 @@
+/* --- GLOBAL SETTINGS --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fffde6; }
+html { scroll-behavior: smooth; }
+
+/* --- 01. LOADER --- */
+#loader { background-color: #000; height: 100vh; display: flex; justify-content: center; align-items: center; position: fixed; width: 100%; z-index: 9999; }
+.loader-wrapper { text-align: center; }
+.welcome { color: #ffd700; font-size: 1.2rem; letter-spacing: 4px; display: block; opacity: 0; animation: fadeIn 2s forwards; }
+.school-name { color: #fff; font-size: 3.5rem; letter-spacing: 8px; text-shadow: 0 0 15px #3498db; animation: scaleIn 2.5s forwards; }
+.progress-bar { width: 250px; height: 3px; background: #222; margin: 30px auto 0 auto; overflow: hidden; }
+.progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #3498db, #ffd700); animation: loadProgress 10s linear forwards; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes loadProgress { 0% { width: 0%; } 100% { width: 100%; } }
+
+/* --- 02. NAVIGATION --- */
+.navbar { position: fixed; top: 0; width: 100%; z-index: 1000; }
+.top-nav { background-color: #005580; height: 70px; display: flex; align-items: center; padding: 0 4cm; }
+.bottom-strip { background-color: #0088cc; height: 10px; }
+.nav-container { display: flex; justify-content: space-between; width: 100%; align-items: center; }
+.logo-area { display: flex; align-items: center; }
+.nav-logo { height: 50px; margin-right: 10px; }
+.nav-school-name { font-weight: bold; font-size: 1.2rem; color: #0088cc; }
+.nav-links { list-style: none; display: flex; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { text-decoration: none; color: white; font-weight: 500; transition: 0.3s; font-size: 1.5rem; }
+.lms-link a { color: #0088cc !important; }
+.nav-links a:hover { color: #00ffff !important; }
+
+/* --- 03. HERO VIDEO --- */
+.hero { position: relative; height: 100vh; display: flex; justify-content: center; align-items: center; background: black; }
+#bg-video { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.hero-overlay { position: relative; z-index: 2; text-align: center; width: 100%; }
+.main-heading-img { width: 75%; max-width: 900px; height: auto; }
+
+/* --- 04. MISSION/VISION & GALLERY --- */
+.header-wrapper { margin-top: 20px; }
+.main-header { height: 2cm; background-color: #3e3e4d; display: flex; align-items: center; justify-content: center; }
+.logo-text { color: #fff200; font-size: 48px; letter-spacing: 5px; margin: 0; font-weight: 900; }
+.sub-text { font-size: 24px; color: #fff; letter-spacing: 2px; }
+.pink-strip { height: 0.3cm; background-color: #e8879b; }
+.container { padding-top: 1.5cm; display: flex; flex-direction: column; background-color: #d4e5d8; }
+.mission-vision-row { display: flex; justify-content: center; gap: 2cm; margin-bottom: 1cm; flex-wrap: wrap; }
+.info-card { width: 21cm; max-width: 90%; }
+.card-header { background-color: #ed1c24; color: white; text-align: center; padding: 15px; font-size: 36px; font-weight: bold; }
+.card-body { background-color: #fff9c4; height: 4cm; padding: 25px; font-size: 28px; text-align: center; }
+.gallery-section { position: relative; min-height: 25cm; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 2cm; }
+.image-a-container { z-index: 10; position: absolute; top: 0; }
+.img-box { background-size: cover; background-position: center; border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; cursor: pointer; }
+.img-box:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.4); z-index: 20; }
+.img-a { width: 19cm; height: 15cm; transform: rotate(-10deg); }
+.img-a:hover { transform: rotate(-10deg) scale(1.05); }
+.bottom-images-row { display: flex; gap: 0.5cm; z-index: 1; flex-wrap: wrap; justify-content: center; }
+.img-small { width: 14cm; height: 9cm; }
+.img-small:hover { transform: translateY(-10px) scale(1.05); }
+
+/* --- 05. GUIDERS & TEACHERS --- */
+.section-container { padding: 20px; text-align: center; background-color: #87CEEB; }
+.guiders-title { background-color: #7B8AB8; color: #fff; padding: 15px; font-size: 35px; margin-bottom: 20px; }
+.teachers-title { background-color: #E57373; color: #fff; padding: 15px; font-size: 35px; margin-top: 40px; margin-bottom: 20px; }
+.grid-guiders { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.grid-teachers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 15px; max-width: 1300px; margin: 0 auto; }
+.card, .card-large { background-color: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer; }
+.card { width: 160px; height: 220px; }
+.card-large { width: 100%; aspect-ratio: 2/3; }
+.card img, .card-large img { width: 100%; height: 100%; object-fit: cover; }
+.card:hover, .card-large:hover { transform: scale(1.1) rotate(3deg); box-shadow: 0 15px 30px rgba(0,0,0,0.3); z-index: 5; }
+
+/* --- 06. VIDEO GALLERY --- */
+.header-section { background-color: #f39c12; padding: 30px; text-align: center; margin-top: 50px; }
+.main-title { color: white; font-size: 70px; margin: 0; }
+.gallery-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1300px; margin: 40px auto; padding: 0 20px; }
+.video-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.video-wrapper { position: relative; width: 100%; padding-top: 56.25%; background: #000; cursor: pointer; }
+.video-wrapper img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 50px; color: white; background: rgba(0,0,0,0.5); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.video-info { padding: 15px; }
+.video-title { font-size: 1.1em; font-weight: bold; color: #444; }
+
+/* --- 07. CONTACTS SECTION --- */
+.main-container-contact { border: 10px solid #2d5a3c; background-color: #74c391; margin-top: 50px; }
+.header-contact { background-color: #55ae71; padding: 40px 0; text-align: center; border-bottom: 5px solid #2d5a3c; }
+.header-contact h1 { color: white; font-size: 80px; font-family: 'Arial Black'; }
+.content-wrapper-contact { display: flex; padding: 40px; gap: 40px; }
+.box-contact { flex: 1; border: 4px solid #000; display: flex; flex-direction: column; }
+.box-header-contact { background-color: #009245; color: white; padding: 15px; text-align: center; font-size: 35px; border-bottom: 4px solid #000; }
+.box-body-contact { background-color: #8cc63f; padding: 30px; flex: 1; display: flex; flex-direction: column; }
+.message-input-contact { width: 100%; flex: 1; border-radius: 30px; border: 4px solid #000; padding: 25px; font-size: 20px; outline: none; }
+.button-row-contact { display: flex; align-items: center; margin-top: 30px; gap: 25px; }
+.circle-icon-contact { width: 80px; height: 80px; background-color: #009245; border-radius: 50%; border: 4px solid #000; }
+.send-btn-contact { background-color: #009245; border: 4px solid #000; padding: 15px 100px; font-size: 40px; font-weight: 900; cursor: pointer; }
+.map-container-contact { padding: 0; overflow: hidden; min-height: 400px; }
+.map-container-contact iframe { width: 100%; height: 100%; border: none; }
+.footer-contact { background-color: #1a4a2e; color: #f7eb0a; text-align: center; padding: 50px 20px; }
+.footer-contact h2 { font-size: 60px; text-transform: uppercase; }
+.footer-contact p { color: white; font-size: 30px; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .content-wrapper-contact { flex-direction: column; }
+    .grid-teachers { grid-template-columns: repeat(4, 1fr); }
+    .top-nav { padding: 0 20px; }
+}
+@media (max-width: 600px) {
+    .grid-teachers { grid-template-columns: repeat(2, 1fr); }
+    .logo-text { font-size: 30px; }
+    .header-contact h1 { font-size: 40px; }
+}
